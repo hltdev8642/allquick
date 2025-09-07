@@ -1,0 +1,27 @@
+#!/bin/bash
+
+fil () {
+        pn="com.mixplorer"
+        cn="com.mixplorer.activities.CodeEditorActivity"
+        act="com.mixplore.ACTION_OPEN_FILE"
+        fn="${PWD}/${1}"
+        if [[ ! -z "${fn}" ]]
+        then
+                am start -n $pn/$cn -a $act -d $fn --user 0
+        else
+                echo "Empty"
+        fi
+}
+
+terms="${@}"
+terms_fixed=$( echo $terms | tr " " "-" )
+
+listsPath="/sdcard/Documents/_SCRIPTS/_LISTS/allquick-pkglists"
+# mkdir -p ${listsPath}
+fileName="allquick-search_query-${terms_fixed}_results.txt"
+
+rm $listsPath/$fileName 2>/dev/null
+
+allquick $terms >> $listsPath/$fileName
+
+bat  $listsPath/$fileName -l man

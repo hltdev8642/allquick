@@ -1,0 +1,49 @@
+#!/bin/bash
+
+source ~/bin/rainbow.sh
+# source ~/bin/print-divider 2>/dev/null
+# colors available (reference):
+# echocyan echopurple echoyellow echoblue echogreen echored
+terms="${@}"
+
+print-divider --color plain --div "▬"
+echoplain  "\tResults"
+print-divider --color plain --div "▬"
+
+print-divider --color blue --div "═"
+echoblue "\tAPT"
+print-divider --color blue --div "═"
+apt search "$terms"
+
+print-divider --color purple --div "═"
+echopurple "\tNPM"
+print-divider --color purple --div "═"
+npm search "$terms" -l
+
+print-divider --color red --div "═"
+echored "\tGEM"
+print-divider --color red --div "═"
+gemsearch "$terms"
+# gemfd search "$terms"
+# using alternative gem `gemfd`
+# ~/bin/gemsearch  "$terms"
+# gem search "$terms"
+
+print-divider --color cyan --div "═"
+echocyan "\tGOLANG"
+print-divider --color cyan --div "═"
+#gosearch  "$terms" | cat
+# go-search "$terms"
+
+print-divider --color yellow --div "═"
+echoyellow "\tPIP"
+print-divider --color yellow --div "═"
+# pip_search $terms
+pypi-simple-search -m "$terms" | bat -l c --paging=never
+# -l haskell --paging=never
+
+print-divider --color green --div "═"
+echogreen "\tCARGO"
+print-divider --color green --div "═"
+cargo search "$terms"
+# cargo ssearch "$terms"

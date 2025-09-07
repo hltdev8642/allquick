@@ -1,0 +1,80 @@
+#!/bin/bash
+
+source ~/bin/rainbow.sh
+# source ~/bin/print-divider 2>/dev/null
+# colors available (reference):
+# echocyan echopurple echoyellow echoblue echogreen echored
+# terms="${@}"
+a2h ()
+{
+   ansi2html
+}
+init ()
+{
+terms="$1"
+print-divider --color plain --div "▬"
+echo -e  "\tResults"
+print-divider --color plain --div "▬"
+
+print-divider --color blue --div "▬"
+echoblue "\tAPT"
+print-divider --color blue --div "▬"
+apt search "$terms"
+
+print-divider --color purple --div "▬"
+echopurple "\tNPM"
+print-divider --color purple --div "▬"
+npm search "$terms" --color=always
+
+print-divider --color red --div "▬"
+echored "\tGEM"
+print-divider --color red --div "▬"
+# gem search "$terms" -d
+# using alternative gem `gemfd`
+gemfd search "$terms"
+
+print-divider --color cyan --div "▬"
+echocyan "\tGOLANG"
+print-divider --color cyan --div "▬"
+gosearch $terms
+
+print-divider --color yellow --div "▬"
+echoyellow "\tPIP"
+print-divider --color yellow --div "▬"
+pip_search $terms
+# | ag  "\-{3,999}" --invert-match
+
+print-divider --color green --div "▬"
+echogreen "\tCARGO"
+print-divider --color green --div "▬"
+cargo search "$terms"
+}
+
+fil () {
+        pn="com.mixplorer"
+        cn="com.mixplorer.activities.CodeEditorActivity"
+        act="com.mixplore.ACTION_OPEN_FILE"
+        fn="${PWD}/${1}"
+        if [[ ! -z "${fn}" ]]
+        then
+                am start -n $pn/$cn -a $act -d $fn --user 0
+        else
+                echo "Empty"
+        fi
+}
+
+terms="${@}"
+
+terms_fixed=$( echo $terms | tr " " "-" )
+
+listsPath="/sdcard/Documents/_SCRIPTS/_LISTS/allquick-pkglists"
+# mkdir -p ${listsPath}
+fileName="allquick-html-search_query-${terms_fixed}_results.html"
+
+# rm $listsPath/$fileName 2>/dev/null
+
+init "$terms"| a2h  > $listsPath/$fileName
+
+# allquick $terms >> $listsPath/$fileName
+
+# bat  $listsPath/$fileName -l man
